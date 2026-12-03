@@ -1,6 +1,6 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signInWithPopup, linkWithPopup, GoogleAuthProvider, signOut } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-import { getFirestore, collection, addDoc, doc, setDoc, getDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+import { getFirestore, collection, addDoc, doc, setDoc, getDoc, serverTimestamp, getDocs, query, orderBy, deleteDoc, updateDoc } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 const firebaseConfig={apiKey:"AIzaSyAA7i1_53JH1gcQH52IdfDS1qBX899PeU4",authDomain:"treebrowser-ec4e5.firebaseapp.com",projectId:"treebrowser-ec4e5",storageBucket:"treebrowser-ec4e5.firebasestorage.app",messagingSenderId:"1014256600005",appId:"1:1014256600005:web:8f2c71956c7aa2064fc1ac",measurementId:"G-Q6BFBS4BHP"};
 const ADMIN_UID="Uq1BrOdrjVPOQIJkg1PMagTe5Fj1",app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),google=new GoogleAuthProvider();google.setCustomParameters({prompt:"select_account"});
 const $=id=>document.getElementById(id),v=id=>$(id)?.value?.trim()||"",show=(id,on)=>$(id)?.classList.toggle("admin-hidden",!on),msg=(id,text,error=false)=>{if($(id)){$(id).textContent=text;$(id).classList.toggle("error",error)}};
@@ -16,7 +16,7 @@ $("googleSignInBtn")?.addEventListener("click",async()=>{msg("loginStatus","Open
 async function linkGoogle(id){try{msg(id,"Opening Google account chooser…");await linkWithPopup(auth.currentUser,google);msg(id,"Google account linked. You can now sign in with Google.");providerStatus(auth.currentUser)}catch(e){msg(id,friendly(e),true)}}
 $("linkGoogleBtn")?.addEventListener("click",()=>linkGoogle("securityStatus"));$("linkGoogleBtn2")?.addEventListener("click",()=>linkGoogle("securityStatus2"));
 function providerStatus(u){let linked=u.providerData.some(p=>p.providerId==="google.com"),t=linked?"Google sign-in is linked to this authorised admin account.":"Google is not linked yet. Use the button below while signed into this account.";if($("googleLinkStatus"))$("googleLinkStatus").textContent=t;if($("securityDetail"))$("securityDetail").textContent=`Signed in as ${u.email||"admin"} · UID verified · Google ${linked?"connected":"not connected"}.`;if($("linkGoogleBtn"))$("linkGoogleBtn").textContent=linked?"Google account linked":"Link Google to this admin account"}
-onAuthStateChanged(auth,async u=>{if(!u){show("dashboard",false);show("notAdmin",false);show("loginPanel",true);show("signOutBtn",false);return}if(u.uid!==ADMIN_UID){await signOut(auth);show("loginPanel",false);show("dashboard",false);show("notAdmin",true);return}show("loginPanel",false);show("notAdmin",false);show("dashboard",true);show("signOutBtn",true);if($("adminIdentity"))$("adminIdentity").textContent=u.displayName||u.email||"Administrator";if($("adminAvatar")&&u.photoURL)$("adminAvatar").src=u.photoURL;providerStatus(u);await load()});
+onAuthStateChanged(auth,async u=>{if(!u){show("dashboard",false);show("notAdmin",false);show("loginPanel",true);show("signOutBtn",false);return}if(u.uid!==ADMIN_UID){await signOut(auth);show("loginPanel",false);show("dashboard",false);show("notAdmin",true);return}show("loginPanel",false);show("notAdmin",false);show("dashboard",true);show("signOutBtn",true);if($("adminIdentity"))$("adminIdentity").textContent=u.displayName||u.email||"Administrator";if($("adminAvatar")&&u.photoURL)$("adminAvatar").src=u.photoURL;providerStatus(u);await load();await loadManagedContent()});
 $("notAdminSignOut")?.addEventListener("click",()=>signOut(auth));$("signOutBtn")?.addEventListener("click",()=>signOut(auth));
 ["siteName","tagline","accentColor","forestColor","softColor"].forEach(id=>$(id)?.addEventListener("input",preview));
 $("saveAppearance")?.addEventListener("click",async()=>{try{await setDoc(doc(db,"siteContent","global"),{...collect(),updatedAt:serverTimestamp()},{merge:true});msg("appearanceStatus","Appearance saved to Firebase. Refresh the public website to see changes.")}catch(e){msg("appearanceStatus",friendly(e),true)}});
@@ -26,3 +26,27 @@ $("publishAnnouncement")?.addEventListener("click",async()=>{let title=v("annTit
 $("saveDownload")?.addEventListener("click",async()=>{let url=v("downloadUrl");if(!/^https:\/\/\S+$/i.test(url))return msg("downloadStatus","Enter a valid HTTPS installer URL.",true);try{await setDoc(doc(db,"downloads","desktop"),{url,updatedAt:serverTimestamp()});msg("downloadStatus","Download link saved to Firebase.")}catch(e){msg("downloadStatus",friendly(e),true)}});
 $("publishChange")?.addEventListener("click",async()=>{let title=v("changeTitle"),body=v("changeBody");if(!title||!body)return msg("changeStatus","Enter a heading and details.",true);try{await addDoc(collection(db,"changelog"),{title,body,createdAt:serverTimestamp()});$("changeTitle").value="";$("changeBody").value="";msg("changeStatus","Changelog entry saved to Firebase.")}catch(e){msg("changeStatus",friendly(e),true)}});
 function friendly(e){let m={"auth/unauthorized-domain":"This domain is not authorised in Firebase Authentication settings.","auth/popup-blocked":"Browser blocked the Google popup. Allow popups and retry.","auth/popup-closed-by-user":"Google sign-in was cancelled.","auth/operation-not-allowed":"Enable Google provider in Firebase Authentication → Sign-in method.","auth/credential-already-in-use":"This Google account is linked to another Firebase user. Use the admin account's Google identity."};return m[e.code]||e.message||"Something went wrong."}
+
+async function loadManagedContent(){
+ const a=$("announcementList"),c=$("changelogList"),d=$("downloadCurrent");if(!a||!c)return;
+ try{
+ const [as,cs,ds]=await Promise.all([getDocs(query(collection(db,"announcements"),orderBy("createdAt","desc"))),getDocs(query(collection(db,"changelog"),orderBy("createdAt","desc"))),getDoc(doc(db,"downloads","desktop"))]);
+ const esc=x=>String(x??"").replace(/[&<>"']/g,z=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[z]));
+ a.innerHTML=as.empty?"<p>No announcements.</p>":as.docs.map(s=>{let x=s.data();return '<article class="admin-content-item" data-kind="announcements" data-id="'+s.id+'"><b>'+esc(x.title)+'</b><p>'+esc(x.body)+'</p><button class="admin-btn small" data-act="edit">Edit</button> <button class="admin-btn small" data-act="toggle">'+(x.published===false?"Publish":"Unpublish")+'</button> <button class="admin-btn small danger" data-act="delete">Delete</button><div class="admin-edit-area admin-hidden"><input class="et" value="'+esc(x.title)+'"><textarea class="eb">'+esc(x.body)+'</textarea><button class="admin-btn small primary" data-act="save">Save</button></div></article>'}).join("");
+ c.innerHTML=cs.empty?"<p>No changelog entries.</p>":cs.docs.map(s=>{let x=s.data();return '<article class="admin-content-item" data-kind="changelog" data-id="'+s.id+'"><b>'+esc(x.title)+'</b><p>'+esc(x.body)+'</p><button class="admin-btn small" data-act="edit">Edit</button> <button class="admin-btn small danger" data-act="delete">Delete</button><div class="admin-edit-area admin-hidden"><input class="et" value="'+esc(x.title)+'"><textarea class="eb">'+esc(x.body)+'</textarea><button class="admin-btn small primary" data-act="save">Save</button></div></article>'}).join("");
+ d.textContent=ds.exists()?ds.data().url:"No download link saved.";
+ }catch(e){msg("manageStatus",friendly(e),true)}
+}
+async function manageClick(e){
+ const b=e.target.closest("button[data-act]");if(!b)return;const card=b.closest("[data-kind]");if(!card)return;
+ const ref=doc(db,card.dataset.kind,card.dataset.id),act=b.dataset.act;
+ try{
+ if(act==="edit"){card.querySelector(".admin-edit-area").classList.remove("admin-hidden");return}
+ if(act==="save"){await updateDoc(ref,{title:card.querySelector(".et").value.trim(),body:card.querySelector(".eb").value.trim(),updatedAt:serverTimestamp()})}
+ if(act==="toggle"){let s=await getDoc(ref);await updateDoc(ref,{published:s.data().published===false,updatedAt:serverTimestamp()})}
+ if(act==="delete"){if(!confirm("Delete this item permanently?"))return;await deleteDoc(ref)}
+ msg("manageStatus","Saved.");await loadManagedContent();
+ }catch(err){msg("manageStatus",friendly(err),true)}
+}
+$("announcementList")?.addEventListener("click",manageClick);$("changelogList")?.addEventListener("click",manageClick);$("refreshContent")?.addEventListener("click",loadManagedContent);
+$("removeDownload")?.addEventListener("click",async()=>{if(confirm("Remove desktop download link?")){await deleteDoc(doc(db,"downloads","desktop"));await loadManagedContent()}});
