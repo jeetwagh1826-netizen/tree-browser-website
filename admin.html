@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="theme-color" content="#0b1712">
+<title>Control Studio | TREE BROWSER</title>
+<link rel="icon" href="assets/img/favicon.ico"><link rel="stylesheet" href="assets/css/styles.css">
+<style>
+:root{--ad-bg:#08130e;--ad-panel:#101e17;--ad-panel2:#14251b;--ad-line:#263d2e;--ad-text:#edf7ef;--ad-muted:#9db2a2;--ad-accent:#8be0a8}
+*{box-sizing:border-box}.admin-body{min-height:100vh;background:radial-gradient(ellipse at 12% 0%,#1a4930 0,transparent 36%),radial-gradient(ellipse at 95% 20%,#183a2c 0,transparent 30%),var(--ad-bg);color:var(--ad-text);font-family:var(--body,Arial,sans-serif)}
+.admin-top{height:76px;border-bottom:1px solid #ffffff15;background:#08130edb;backdrop-filter:blur(18px);display:flex;align-items:center;position:sticky;top:0;z-index:20}.admin-top .wrap{display:flex;align-items:center;justify-content:space-between;gap:18px}.admin-brand{display:flex;align-items:center;gap:11px;color:#fff;text-decoration:none;font-weight:700;letter-spacing:.04em}.admin-brand img{width:38px;height:38px}.admin-top-actions{display:flex;gap:10px;align-items:center}.admin-shell{width:min(1180px,calc(100% - 36px));margin:38px auto 80px}.admin-hidden{display:none!important}
+.admin-login{max-width:490px;margin:8vh auto;background:linear-gradient(145deg,#15271c,#0d1a13);border:1px solid var(--ad-line);border-radius:26px;padding:clamp(24px,5vw,42px);box-shadow:0 30px 90px #0007}.admin-kicker{display:inline-flex;align-items:center;gap:8px;color:var(--ad-accent);font-size:.76rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}.admin-kicker:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 16px currentColor}.admin-login h1{font:600 clamp(2rem,5vw,2.7rem)/1.05 var(--display,Georgia);margin:18px 0 10px;color:white}.admin-muted{color:var(--ad-muted);line-height:1.65}.admin-field{display:block;margin:18px 0 0}.admin-field span{display:block;font-size:.88rem;font-weight:650;margin-bottom:8px;color:#d7e8da}.admin-field input,.admin-field textarea,.admin-field select{width:100%;border:1px solid #34513d;background:#09160f;color:white;border-radius:12px;padding:13px 14px;font:inherit;outline:none}.admin-field input:focus,.admin-field textarea:focus,.admin-field select:focus{border-color:var(--ad-accent);box-shadow:0 0 0 3px #8be0a822}.admin-field textarea{min-height:104px;resize:vertical}.admin-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.admin-btn{border:1px solid #385641;background:#1a3022;color:white;border-radius:12px;padding:11px 16px;font:650 .92rem var(--body,Arial);cursor:pointer;transition:.2s}.admin-btn:hover{transform:translateY(-1px);border-color:#8be0a8}.admin-btn.primary{background:linear-gradient(135deg,#9be6b1,#5bbd80);color:#092012;border:0}.admin-btn.google{background:#fff;color:#202820;border:0}.admin-btn:disabled{opacity:.55;cursor:wait;transform:none}.admin-status{min-height:22px;color:#9be6b1;font-size:.88rem;margin:14px 0 0}.admin-status.error{color:#ff9b9b}.admin-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:24px}.admin-head h1{font:600 clamp(2.2rem,5vw,3.3rem)/1.05 var(--display,Georgia);margin:12px 0 8px;color:white}.admin-user{display:flex;align-items:center;gap:10px;color:#d7e8da;font-size:.88rem}.admin-user img{width:34px;height:34px;border-radius:50%;object-fit:cover;background:#294634}.admin-layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:22px;align-items:start}.admin-nav{position:sticky;top:96px;display:grid;gap:7px;padding:12px;border:1px solid var(--ad-line);border-radius:18px;background:#0d1b13}.admin-nav button{border:0;background:transparent;color:#b9cdbd;text-align:left;padding:12px;border-radius:10px;font:600 .9rem var(--body,Arial);cursor:pointer}.admin-nav button.active,.admin-nav button:hover{background:#203b29;color:white}.admin-nav small{display:block;color:#8ca695;font-size:.7rem;font-weight:500;margin-top:3px}.admin-section{display:none}.admin-section.active{display:block}.admin-card{background:linear-gradient(145deg,#13241a,#0d1a13);border:1px solid var(--ad-line);border-radius:18px;padding:22px;margin-bottom:16px;box-shadow:0 12px 40px #0002}.admin-card h2{margin:0 0 6px;color:#f3fbf4;font:600 1.35rem var(--display,Georgia)}.admin-card>p{margin:0 0 14px}.admin-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}.admin-grid .wide{grid-column:1/-1}.admin-check{display:flex;align-items:center;gap:10px;margin:16px 0;color:#d6e7d9}.admin-check input{accent-color:#79d99a;width:18px;height:18px}.admin-color{height:48px!important;padding:5px!important}.admin-preview{border:1px dashed #54765c;border-radius:14px;padding:17px;margin-top:14px;background:#0a160f}.admin-preview strong{display:block;font:600 1.35rem var(--display,Georgia);margin-bottom:5px}.admin-note{font-size:.82rem;color:#9db2a2;line-height:1.55}.admin-statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}.admin-stat{padding:17px;border:1px solid var(--ad-line);border-radius:15px;background:#102017}.admin-stat b{display:block;font-size:1.5rem;color:#a6e8b8}.admin-stat span{font-size:.78rem;color:var(--ad-muted)}.admin-divider{border:0;border-top:1px solid var(--ad-line);margin:20px 0}
+@media(max-width:800px){.admin-layout{grid-template-columns:1fr}.admin-nav{position:static;grid-template-columns:repeat(2,minmax(0,1fr))}.admin-statgrid{grid-template-columns:1fr}.admin-grid{grid-template-columns:1fr}.admin-grid .wide{grid-column:auto}}
+</style>
+</head>
+<body class="admin-body">
+<header class="admin-top"><div class="wrap"><a class="admin-brand" href="index.html"><img src="assets/img/logo-96.png" alt=""><span>TREE BROWSER <small style="display:block;color:#91aa99;font-size:.65rem;letter-spacing:.16em">CONTROL STUDIO</small></span></a><div class="admin-top-actions"><a class="admin-btn" href="index.html">View website ↗</a><button id="signOutBtn" class="admin-btn admin-hidden" type="button">Sign out</button></div></div></header>
+<main class="admin-shell">
+<section id="loginPanel" class="admin-login admin-hidden">
+<span class="admin-kicker">Private workspace</span><h1>Welcome back.</h1><p class="admin-muted">Sign in to manage the TREE BROWSER website. Only the approved administrator account can access the control studio.</p>
+<label class="admin-field"><span>Email address</span><input id="adminEmail" type="email" autocomplete="username" placeholder="you@example.com"></label>
+<label class="admin-field"><span>Password</span><input id="adminPassword" type="password" autocomplete="current-password" placeholder="Your password"></label>
+<div class="admin-actions"><button class="admin-btn primary" id="signInBtn" type="button">Sign in with email</button><button class="admin-btn google" id="googleSignInBtn" type="button">Continue with Google</button></div>
+<p class="admin-note">For Google access, first link your Google account from the authenticated dashboard. Firebase Google provider must be enabled.</p><p id="loginStatus" class="admin-status" role="status"></p>
+</section>
+<section id="notAdmin" class="admin-login admin-hidden"><span class="admin-kicker">Access restricted</span><h1>This account isn't authorised.</h1><p class="admin-muted">Your sign-in worked, but this account does not have administrator permission.</p><button class="admin-btn" id="notAdminSignOut" type="button">Sign out</button></section>
+<section id="dashboard" class="admin-hidden">
+<div class="admin-head"><div><span class="admin-kicker">Website control center</span><h1>Control Studio</h1><p class="admin-muted">Manage the look, homepage content and updates of TREE BROWSER from one place.</p></div><div class="admin-user"><img id="adminAvatar" src="assets/img/logo-96.png" alt=""><span id="adminIdentity">Administrator</span></div></div>
+<div class="admin-statgrid"><div class="admin-stat"><b>Live</b><span>Firebase connection</span></div><div class="admin-stat"><b>01</b><span>Website workspace</span></div><div class="admin-stat"><b>Admin</b><span>Restricted access</span></div></div>
+<div class="admin-layout">
+<nav class="admin-nav" aria-label="Admin sections">
+<button class="active" data-tab="overview">Overview<small>Quick status</small></button>
+<button data-tab="customize">Website customizer<small>Colors, text, branding</small></button>
+<button data-tab="homepage">Homepage content<small>Hero, buttons, banner</small></button>
+<button data-tab="updates">Updates & downloads<small>Announcements, installer</small></button>
+<button data-tab="security">Account & security<small>Google sign-in</small></button>
+</nav>
+<div>
+<section class="admin-section active" id="tab-overview"><div class="admin-card"><h2>Welcome to your control studio</h2><p class="admin-muted">Changes saved here are stored in Firestore and loaded by the public website. Use the customizer to update the site theme and homepage settings.</p><div class="admin-actions"><button class="admin-btn primary" data-goto="customize">Customize website</button><a class="admin-btn" href="index.html" target="_blank" rel="noopener">Preview website ↗</a></div></div><div class="admin-card"><h2>Google sign-in</h2><p class="admin-muted" id="googleLinkStatus">Checking linked providers…</p><button class="admin-btn google" id="linkGoogleBtn" type="button">Link Google to this admin account</button><p class="admin-note">Linking Google while signed into the existing admin account keeps the same Firebase UID and does not weaken the admin allowlist.</p><p id="securityStatus" class="admin-status"></p></div></section>
+<section class="admin-section" id="tab-customize">
+<div class="admin-card"><h2>Brand & appearance</h2><p class="admin-muted">These settings apply across the public website.</p>
+<div class="admin-grid">
+<label class="admin-field"><span>Website name</span><input id="siteName" maxlength="50" value="TREE BROWSER"></label>
+<label class="admin-field"><span>Brand tagline</span><input id="tagline" maxlength="100" value="Browse Freely. Stay Protected."></label>
+<label class="admin-field"><span>Primary accent color</span><input class="admin-color" id="accentColor" type="color" value="#2f7253"></label>
+<label class="admin-field"><span>Dark forest color</span><input class="admin-color" id="forestColor" type="color" value="#0d2419"></label>
+<label class="admin-field"><span>Soft background color</span><input class="admin-color" id="softColor" type="color" value="#e8f0e8"></label>
+<label class="admin-field"><span>Logo image URL (optional)</span><input id="logoUrl" type="url" placeholder="https://..."></label>
+<label class="admin-field wide"><span>Footer note</span><textarea id="footerNote" maxlength="500">TREE BROWSER is under development. Feature availability may change between builds.</textarea></label>
+</div>
+<label class="admin-check"><input type="checkbox" id="darkMode"> Use a darker forest appearance on the public site</label>
+<div class="admin-preview" id="themePreview"><strong>TREE BROWSER</strong><span>Live theme preview · Browse Freely. Stay Protected.</span></div>
+<div class="admin-actions"><button class="admin-btn primary" id="saveAppearance">Save appearance</button><button class="admin-btn" id="resetAppearance" type="button">Reset preview values</button></div><p id="appearanceStatus" class="admin-status"></p></div>
+</section>
+<section class="admin-section" id="tab-homepage">
+<div class="admin-card"><h2>Homepage hero</h2><p class="admin-muted">Edit the main heading, description and action buttons.</p><div class="admin-grid">
+<label class="admin-field wide"><span>Hero heading</span><input id="heroTitle" maxlength="100" value="Meet TREE BROWSER."></label>
+<label class="admin-field wide"><span>Hero description</span><textarea id="heroDescription" maxlength="500">A calmer, more personal way to browse. Built around a forest-inspired workspace, practical controls and privacy-first design.</textarea></label>
+<label class="admin-field"><span>Primary button label</span><input id="primaryLabel" maxlength="40" value="View release status"></label>
+<label class="admin-field"><span>Primary button URL</span><input id="primaryUrl" maxlength="200" value="download.html"></label>
+<label class="admin-field"><span>Secondary button label</span><input id="secondaryLabel" maxlength="40" value="Explore Features"></label>
+<label class="admin-field"><span>Secondary button URL</span><input id="secondaryUrl" maxlength="200" value="features.html"></label>
+</div><hr class="admin-divider"><h2>Announcement banner</h2><label class="admin-field"><span>Banner message</span><input id="bannerText" maxlength="240" placeholder="Example: New TREE BROWSER update is available."></label><label class="admin-check"><input type="checkbox" id="bannerEnabled"> Show announcement banner on website</label><div class="admin-actions"><button class="admin-btn primary" id="saveHomepage">Save homepage settings</button></div><p id="homepageStatus" class="admin-status"></p></div>
+</section>
+<section class="admin-section" id="tab-updates">
+<div class="admin-card"><h2>Publish announcement</h2><label class="admin-field"><span>Title</span><input id="annTitle" maxlength="120" placeholder="Announcement title"></label><label class="admin-field"><span>Message</span><textarea id="annBody" maxlength="5000" placeholder="Write your announcement"></textarea></label><button class="admin-btn primary" id="publishAnnouncement">Publish announcement</button><p id="annStatus" class="admin-status"></p></div>
+<div class="admin-card"><h2>Desktop download link</h2><p class="admin-note">Only use a verified HTTPS installer URL.</p><label class="admin-field"><span>Installer URL</span><input id="downloadUrl" type="url" placeholder="https://..."></label><button class="admin-btn primary" id="saveDownload">Save download link</button><p id="downloadStatus" class="admin-status"></p></div>
+<div class="admin-card"><h2>Changelog entry</h2><label class="admin-field"><span>Version / heading</span><input id="changeTitle" maxlength="120" placeholder="Version 0.8.0"></label><label class="admin-field"><span>Details</span><textarea id="changeBody" maxlength="5000" placeholder="What changed?"></textarea></label><button class="admin-btn primary" id="publishChange">Add changelog entry</button><p id="changeStatus" class="admin-status"></p></div>
+</section>
+<section class="admin-section" id="tab-security"><div class="admin-card"><h2>Administrator account</h2><p class="admin-muted">The control studio is locked to the configured Firebase administrator UID. A Google account can be linked to this existing account so it keeps the same UID.</p><p id="securityDetail" class="admin-note"></p><button class="admin-btn google" id="linkGoogleBtn2" type="button">Link Google account</button><p id="securityStatus2" class="admin-status"></p></div></section>
+</div></div>
+</section>
+</main>
+<script type="module" src="assets/js/firebase-admin.js"></script>
+</body></html>

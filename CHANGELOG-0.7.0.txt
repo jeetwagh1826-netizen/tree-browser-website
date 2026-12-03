@@ -1,0 +1,8 @@
+TREE BROWSER WEBSITE — v0.7.0
+
+- Added a dimensional desktop/laptop browser showcase.
+- Added a 3D mobile browser concept preview.
+- Added responsive layouts for desktop, tablet and mobile screens.
+- Added restrained floating motion and reduced-motion accessibility support.
+- Kept the existing TREE BROWSER forest identity, original logo assets, pages and feature descriptions.
+- Mobile preview is labelled as a concept, not a released mobile app.
