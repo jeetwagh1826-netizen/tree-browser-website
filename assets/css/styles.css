@@ -624,3 +624,23 @@ html:not(.js) .faq-a{grid-template-rows:1fr;opacity:1}html:not(.js) .faq-a>div{v
 .light .release-entry .ticks li{color:#354b3b!important}
 .light .release-entry .ticks li::before{background:#23834a!important}
 .light .release-entry .note{color:#596d5e!important}
+
+
+/* Animated mobile browser showcase inspired by the supplied motion reference */
+.phone-3d{animation:phone-float 5.5s ease-in-out infinite;will-change:transform}
+.phone-screen{position:relative;overflow:hidden}
+.phone-feature-card{position:absolute;left:12px;right:12px;top:57%;z-index:1;padding:8px 9px 10px;border:1px solid rgba(193,224,198,.24);border-radius:12px;background:rgba(8,23,14,.94);box-shadow:0 9px 24px rgba(0,0,0,.25);opacity:0;transform:translateY(18px) scale(.97);animation:phone-card-cycle 7s ease-in-out infinite}
+.phone-feature-art{height:54px;position:relative;overflow:hidden;border-radius:7px;margin-bottom:7px;background:linear-gradient(180deg,#9ad6c3 0 50%,#d5e9cb 50% 100%)}
+.phone-feature-art:before,.phone-feature-art:after{content:"";position:absolute;bottom:-18px;width:75%;height:55px;border-radius:50% 50% 0 0}
+.phone-feature-art:before{left:-8%;background:#548d69;transform:rotate(-8deg)}.phone-feature-art:after{right:-12%;background:#285c42;transform:rotate(9deg)}
+.phone-feature-art i{position:absolute;z-index:1;bottom:8px;width:7px;height:7px;border-radius:50%;background:#e6edb0}
+.phone-feature-art i:nth-child(1){left:18%}.phone-feature-art i:nth-child(2){left:46%;bottom:14px}.phone-feature-art i:nth-child(3){right:20%;bottom:12px}
+.phone-feature-art b{position:absolute;right:18px;top:8px;width:12px;height:12px;border-radius:50%;background:#f4d47a}
+.phone-feature-card>small,.phone-feature-card>strong,.phone-feature-card>span{display:block}
+.phone-feature-card>small{font-size:5px;letter-spacing:.16em;color:#9bcaa4}
+.phone-feature-card>strong{font-size:9px;line-height:1.25;color:#edf5ed;margin:4px 0}
+.phone-feature-card>span{font-size:6px;color:#b5cbb9}
+@keyframes phone-float{0%,100%{translate:0 0}50%{translate:0 -11px}}
+@keyframes phone-card-cycle{0%,12%{opacity:0;transform:translateY(18px) scale(.97)}24%,72%{opacity:1;transform:translateY(0) scale(1)}86%,100%{opacity:0;transform:translateY(-14px) scale(.98)}}
+@media(max-width:760px){.phone-3d{animation-duration:6s}.phone-feature-card{top:56%}}
+@media(prefers-reduced-motion:reduce){.phone-3d,.phone-feature-card{animation:none}.phone-feature-card{opacity:1;transform:none}}
