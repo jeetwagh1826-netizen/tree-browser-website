@@ -539,3 +539,25 @@ html:not(.js) .faq-a{grid-template-rows:1fr;opacity:1}html:not(.js) .faq-a>div{v
   .laptop-3d{z-index:1;transform:rotateY(-5deg) rotateX(3deg) translateX(-2%) translateZ(0)}
   .phone-3d{z-index:8;transform:rotateY(-8deg) rotateZ(4deg) translateZ(90px)}
 }
+
+
+/* Light-section contrast and palette correction */
+.light{
+  background:#edf3eb!important;
+  background-image:none!important;
+  color:#18251d!important;
+}
+.light h1,.light h2,.light h3,.light h4,
+.light .lead,.light p,.light li,.light strong,.light label{
+  color:#26392d!important;
+}
+.light p:not(.lead){color:#465b4c!important}
+.light a:not(.btn){color:#17633f!important}
+.light .icon{color:#17633f!important}
+.light .callout{background:#dce9dc!important;color:#26392d!important}
+.light .rows li,.light .faq-item{border-color:#c7d6c8!important}
+.light .faq-q{color:#26392d}
+@media(prefers-contrast:more){
+  .light{background:#f5f7f3!important;color:#101b14!important}
+  .light p:not(.lead){color:#26392d!important}
+}
