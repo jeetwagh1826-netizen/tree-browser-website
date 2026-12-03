@@ -570,3 +570,37 @@ html:not(.js) .faq-a{grid-template-rows:1fr;opacity:1}html:not(.js) .faq-a>div{v
 .btn-primary,.light .btn-primary,.form .btn-primary{background:var(--cta-green)!important;border-color:var(--cta-green)!important;color:var(--cta-ink)!important}
 .btn-primary:hover,.light .btn-primary:hover,.form .btn-primary:hover{background:var(--cta-green-hover)!important;border-color:var(--cta-green-hover)!important;color:var(--cta-ink)!important}
 .btn-primary:focus-visible{outline:3px solid #8ee69a;outline-offset:3px}
+
+
+/* Refined dropdown palette — deep forest glass, soft sage highlights */
+.dd-panel{
+  background:rgba(13,35,24,.98)!important;
+  color:#e2eee4!important;
+  border:1px solid rgba(177,211,184,.18);
+  box-shadow:0 24px 55px rgba(0,0,0,.38),inset 0 1px rgba(255,255,255,.035);
+  backdrop-filter:blur(18px);
+}
+#site-nav .dd-panel a{color:#d0dfd2!important}
+#site-nav .dd-panel a:hover,
+#site-nav .dd-panel a:focus-visible,
+#site-nav .dd-panel a[aria-current="page"]{
+  background:rgba(142,185,151,.16)!important;
+  color:#b7e2bd!important;
+}
+.dd-panel :focus-visible{outline-color:#91c99b!important}
+@media(max-width:920px){
+  .dd-panel,.dd.open>.dd-panel,html:not(.js) .dd:hover>.dd-panel{
+    background:transparent!important;
+    border:0!important;
+    box-shadow:none!important;
+    backdrop-filter:none!important;
+  }
+  .dd-panel>ul{border-left-color:rgba(145,201,155,.48)!important}
+  #site-nav .dd-panel a{color:#c8d9cc!important}
+  #site-nav .dd-panel a:hover,
+  #site-nav .dd-panel a:focus-visible,
+  #site-nav .dd-panel a[aria-current="page"]{
+    background:rgba(142,185,151,.13)!important;
+    color:#b7e2bd!important;
+  }
+}
