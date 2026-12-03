@@ -529,3 +529,13 @@ html:not(.js) .faq-a{grid-template-rows:1fr;opacity:1}html:not(.js) .faq-a>div{v
 @media(prefers-reduced-motion:no-preference){.laptop-3d{animation:deviceFloat 7s ease-in-out infinite}.phone-3d{animation:phoneFloat 6s ease-in-out infinite}.device-glow{animation:glowBreath 6s ease-in-out infinite alternate}}
 @keyframes deviceFloat{0%,100%{translate:0 0}50%{translate:0 -9px}}@keyframes phoneFloat{0%,100%{translate:0 0}50%{translate:0 -13px}}@keyframes glowBreath{from{opacity:.55;scale:.94}to{opacity:1;scale:1.06}}
 @media(prefers-reduced-motion:reduce){.laptop-3d,.phone-3d,.device-glow{animation:none!important;transition:none!important}}
+
+
+/* Device showcase depth fix: keep the phone mockup clearly in front of the laptop. */
+.device-stage{isolation:isolate;transform-style:flat}
+.laptop-3d{position:relative;z-index:1;transform:rotateY(-10deg) rotateX(4deg) translateX(-5%) translateZ(0)}
+.phone-3d{z-index:8;transform:rotateY(-13deg) rotateZ(5deg) translateZ(140px)}
+@media(max-width:760px){
+  .laptop-3d{z-index:1;transform:rotateY(-5deg) rotateX(3deg) translateX(-2%) translateZ(0)}
+  .phone-3d{z-index:8;transform:rotateY(-8deg) rotateZ(4deg) translateZ(90px)}
+}
